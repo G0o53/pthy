@@ -4,6 +4,7 @@ use std::os::unix::process::CommandExt;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
+    if &args[1] != "eval" { print!("pthy only works on eval hook"); }
     let to_eval = &args[2];
 
     // Messy code right here
@@ -29,10 +30,14 @@ fn main() {
     // if it reaches here, it is something we should attempt to execute
     
     // if it isn't in PATH, it fails
-    let _ = Command::new(to_eval)
-        .args(&args[3..])
+    let split = shell_words::split(to_eval).unwrap();
+    let path = &split[0];
+
+    let _ = Command::new(path)
+        .args(&split[1..])
         .exec();
 
     // if it reaches here, we tell YOM it failed to run by exiting with 1
+    println!("pthy failed");
     std::process::exit(1);
 }
