@@ -4,7 +4,7 @@ use std::os::unix::process::CommandExt;
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    if &args[1] != "eval" { print!("pthy only works on eval hook"); }
+    if &args[1] != "eval" { print!("pthy only works on the eval hook\n"); }
     let to_eval = &args[2];
 
     // Messy code right here
@@ -38,6 +38,5 @@ fn main() {
         .exec();
 
     // if it reaches here, we tell YOM it failed to run by exiting with 1
-    println!("pthy failed");
     std::process::exit(1);
 }
